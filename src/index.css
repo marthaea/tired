@@ -1,0 +1,183 @@
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:          #030201;
+  --bg-warm:     #0D0804;
+  --bg-panel:    rgba(8,4,1,0.88);
+  --gold:        #FFB800;
+  --gold-bright: #FFD54F;
+  --gold-dim:    #A07010;
+  --gold-glow:   rgba(255,184,0,0.15);
+  --terracotta:  #FF4500;
+  --terra-glow:  rgba(255,69,0,0.18);
+  --earth:       #7A3A10;
+  --cream:       #FFF5E4;
+  --cream-dim:   rgba(255,245,228,0.6);
+  --muted:       #8A7050;
+  --dim:         #2A1800;
+  --font-display: 'Cinzel', serif;
+  --font-body:    'Raleway', sans-serif;
+  --font-mono:    'Courier Prime', monospace;
+  --nav-h:       58px;
+}
+
+html { scroll-behavior: auto; }
+body { background: var(--bg); color: var(--cream); font-family: var(--font-body); overflow: hidden; cursor: none; }
+
+/* hide default cursor on all interactive elements too */
+a, button, input, textarea, select { cursor: none; }
+
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+
+/* ── Afrofuturist background pattern ── */
+.afro-texture {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    repeating-linear-gradient(45deg,  rgba(255,184,0,0.05) 0px, rgba(255,184,0,0.05) 1px, transparent 1px, transparent 28px),
+    repeating-linear-gradient(-45deg, rgba(255,184,0,0.05) 0px, rgba(255,184,0,0.05) 1px, transparent 1px, transparent 28px),
+    repeating-linear-gradient(0deg,   rgba(255,69,0,0.07)  0px, rgba(255,69,0,0.07)  1px, transparent 1px, transparent 56px);
+}
+
+/* ── Custom cursor ── */
+.cursor-dot  { position:fixed; top:0; left:0; width:8px; height:8px; background:var(--gold); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); mix-blend-mode:screen; transition: transform 0.1s, width 0.2s, height 0.2s; }
+.cursor-ring { position:fixed; top:0; left:0; width:34px; height:34px; border:1px solid rgba(255,184,0,0.4); border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:transform 0.18s ease; }
+.cursor-dot.hovering  { width:14px; height:14px; }
+.cursor-ring.hovering { width:50px; height:50px; border-color: rgba(255,184,0,0.7); }
+
+/* ── Keyframes ── */
+@keyframes fadeSlideUp   { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeSlideIn   { from{opacity:0;transform:translateX(22px)} to{opacity:1;transform:translateX(0)} }
+@keyframes fadeSlideDown { from{opacity:0;transform:translateY(-18px)} to{opacity:1;transform:translateY(0)} }
+@keyframes pulseGold     { 0%,100%{opacity:0.4} 50%{opacity:0.9} }
+@keyframes spin          { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+@keyframes titleReveal   { from{opacity:0;transform:translateY(30px) skewY(3deg)} to{opacity:1;transform:translateY(0) skewY(0)} }
+@keyframes flashGold     { 0%{opacity:0} 20%{opacity:1} 100%{opacity:0} }
+@keyframes slideUpModal  { from{opacity:0;transform:translateY(60px)} to{opacity:1;transform:translateY(0)} }
+@keyframes mobileSlideUp { from{opacity:0;transform:translateY(100%)} to{opacity:1;transform:translateY(0)} }
+@keyframes blink         { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* ── Mobile — show cursor as normal on touch ── */
+@media (hover: none) {
+  body { cursor: auto; }
+  a, button, input, textarea { cursor: auto; }
+  .cursor-dot, .cursor-ring { display: none; }
+}
+
+/* ── Mobile layout overrides ── */
+@media (max-width: 768px) {
+  body { overflow: hidden; }
+
+  .left-panel   { display: none !important; }
+  .right-panel  { display: none !important; }
+  .bg-title-wrap { bottom: 18vh !important; }
+  .bg-title-text { font-size: clamp(3.5rem, 20vw, 7rem) !important; }
+
+  .mobile-bottom-sheet {
+    display: flex !important;
+  }
+}
+
+/* Mobile bottom sheet — hidden on desktop */
+.mobile-bottom-sheet {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 35;
+  flex-direction: column;
+  background: linear-gradient(to top, rgba(8,4,1,0.98) 0%, rgba(8,4,1,0.92) 100%);
+  border-top: 1px solid rgba(255,184,0,0.18);
+  padding: 1rem 1.5rem 1.5rem;
+  pointer-events: all;
+  max-height: 52vh;
+  overflow-y: auto;
+}
+
+/* ── Modal backdrop ── */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(3,2,1,0.92);
+  backdrop-filter: blur(12px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1.5rem;
+  animation: fadeSlideUp 0.35s ease forwards;
+}
+
+.modal-box {
+  background: #0D0804;
+  border: 1px solid rgba(255,184,0,0.2);
+  border-radius: 6px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUpModal 0.4s cubic-bezier(0.25,0.46,0.45,0.94) forwards;
+  position: relative;
+}
+
+/* ── Form inputs ── */
+.gold-input {
+  width: 100%;
+  background: rgba(255,184,0,0.04);
+  border: 1px solid rgba(255,184,0,0.18);
+  border-radius: 3px;
+  padding: 0.75rem 1rem;
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  resize: vertical;
+}
+.gold-input::placeholder { color: var(--muted); }
+.gold-input:focus {
+  border-color: rgba(255,184,0,0.5);
+  box-shadow: 0 0 0 3px rgba(255,184,0,0.07);
+}
+
+/* ── Gold button ── */
+.gold-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, var(--gold), var(--terracotta));
+  border: none; border-radius: 3px;
+  padding: 0.75rem 1.5rem;
+  color: #030201;
+  font-family: var(--font-display);
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  cursor: none;
+  transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 0 20px rgba(255,184,0,0.2);
+}
+.gold-btn:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 0 30px rgba(255,184,0,0.4); }
+.gold-btn:active { transform: translateY(0); }
+.gold-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── CV Button ── */
+.cv-btn {
+  position: fixed;
+  bottom: 1.8rem; right: 2rem;
+  z-index: 45;
+  pointer-events: all;
+}
+
+/* ── Sound toggle ── */
+.sound-btn {
+  position: fixed;
+  top: calc(var(--nav-h) + 0.8rem); right: 2rem;
+  z-index: 45;
+  background: rgba(8,4,1,0.8);
+  border: 1px solid rgba(255,184,0,0.2);
+  border-radius: 20px;
+  padding: 6px 14px;
+  display: flex; align-items: center; gap: 7px;
+  color: var(--gold-dim);
+  font-family: var(--font-body);
+  font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase;
+  cursor: none;
+  transition: border-color 0.2s, color 0.2s;
+  backdrop-filter: blur(8px);
+}
+.sound-btn:hover { border-color: rgba(255,184,0,0.45); color: var(--gold); }
+.sound-btn.active { border-color: rgba(255,184,0,0.45); color: var(--gold); }
